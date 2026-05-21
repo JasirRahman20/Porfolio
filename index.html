@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;700&amp;family=JetBrains+Mono:wght@500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#374767",
+                        "inverse-primary": "#515f78",
+                        "tertiary-container": "#061836",
+                        "secondary-fixed-dim": "#38debb",
+                        "primary-fixed": "#d6e3ff",
+                        "on-secondary-fixed": "#002019",
+                        "on-surface": "#d9e2ff",
+                        "inverse-surface": "#d9e2ff",
+                        "tertiary-fixed-dim": "#b6c6ed",
+                        "primary": "#b9c7e4",
+                        "error-container": "#93000a",
+                        "on-tertiary": "#20304f",
+                        "secondary-fixed": "#5ffbd6",
+                        "surface-container-high": "#1f2942",
+                        "inverse-on-surface": "#263049",
+                        "on-primary-fixed": "#0d1c32",
+                        "primary-container": "#0a192f",
+                        "on-secondary": "#00382d",
+                        "outline": "#8f9097",
+                        "on-primary-container": "#74829d",
+                        "surface-container-lowest": "#030d25",
+                        "surface": "#07122a",
+                        "surface-dim": "#07122a",
+                        "secondary-container": "#00c7a5",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed": "#091b39",
+                        "outline-variant": "#44474d",
+                        "on-primary": "#233148",
+                        "surface-container-low": "#101b33",
+                        "on-tertiary-container": "#7282a5",
+                        "error": "#ffb4ab",
+                        "surface-container-highest": "#2a344e",
+                        "surface-container": "#151f37",
+                        "on-background": "#d9e2ff",
+                        "surface-tint": "#b9c7e4",
+                        "primary-fixed-dim": "#b9c7e4",
+                        "on-primary-fixed-variant": "#39475f",
+                        "surface-variant": "#2a344e",
+                        "secondary": "#41e4c0",
+                        "on-error-container": "#ffdad6",
+                        "on-surface-variant": "#c5c6cd",
+                        "tertiary": "#b6c6ed",
+                        "on-secondary-fixed-variant": "#005142",
+                        "tertiary-fixed": "#d8e2ff",
+                        "surface-bright": "#2f3952",
+                        "background": "#07122a",
+                        "on-secondary-container": "#004d3f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1200px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "section-padding": "80px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-code": ["JetBrains Mono"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-sm": ["Hanken Grotesk"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-code": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "display-lg": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #07122a;
+            color: #d9e2ff;
+        }
+        .grid-pattern {
+            background-image: radial-gradient(rgba(65, 228, 192, 0.1) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .terminal-header-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .glow-hover:hover {
+            box-shadow: 0 10px 30px -15px rgba(100, 255, 218, 0.3);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+    <!-- TopNavBar -->
+   <nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 transition-all duration-200 ease-in-out">
+        <div class="flex justify-between items-center px-margin-mobile md:px-gutter max-w-container-max mx-auto h-20">
+            <div class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tighter">
+                Jasir Rahman N.
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex gap-8 items-center">
+                <a class="font-body-md text-body-md text-secondary font-bold border-b-2 border-secondary pb-1" href="index.html">Home</a>
+                <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="Education.html">Experience</a>
+                <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="Skills.html">Skills</a>
+                <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="Contact.html">Contact</a>
+                
+                <!-- UPDATED: Changed from <button> to <a> with download attribute -->
+                <a href="Resume.pdf" download class="bg-secondary text-on-secondary px-6 py-2 rounded-lg font-label-caps hover:opacity-90 transition-all duration-300 inline-block text-center cursor-pointer">
+                    Download Resume
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-on-surface p-2 focus:outline-none">
+                <span id="mobile-menu-icon" class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-surface-container border-b border-outline-variant/30 shadow-lg flex-col items-center py-6 gap-6 backdrop-blur-md">
+            <a class="font-body-md text-body-md text-secondary font-bold" href="index.html">Home</a>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="Education.html">Experience</a>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="Skills.html">Skills</a>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="Contact.html">Contact</a>
+            
+            <!-- UPDATED: Changed from <button> to <a> with download attribute -->
+            <a href="Resume.pdf" download class="bg-secondary text-on-secondary px-6 py-2 rounded-lg font-label-caps hover:opacity-90 transition-all duration-300 mt-2 inline-block text-center cursor-pointer">
+                Download Resume
+            </a>
+        </div>
+    </nav>
+    <main class="relative pt-20">
+        <!-- Hero Section -->
+        <section class="relative min-h-[921px] flex items-center justify-center overflow-hidden grid-pattern">
+            <div class="absolute inset-0 bg-gradient-to-b from-primary-container/20 via-transparent to-surface-container-lowest/50 pointer-events-none"></div>
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10 items-center">
+                
+                <!-- Left: Content -->
+                <div class="lg:col-span-7 space-y-8 animate-fade-in">
+                    <div>
+                        <span class="font-label-code text-label-code text-secondary block mb-4">SYSTEM_STATUS: ONLINE</span>
+                        <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface leading-tight">
+                            Jasir Rahman N.
+                        </h1>
+                        <h2 class="font-headline-sm text-headline-sm text-secondary mt-2 opacity-90">
+                            IT Support Executive | Networking Specialist
+                        </h2>
+                    </div>
+                    <div class="p-6 bg-surface-container border border-outline-variant/30 rounded-lg backdrop-blur-sm">
+                        <p class="font-body-lg text-body-lg text-on-surface-variant">
+                            Dedicated IT professional with a proven track record in optimizing enterprise network infrastructures and providing high-level technical support. Specialized in ensuring 99.9% uptime and architectural precision for complex IT ecosystems.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-6">
+                        <a class="group relative px-8 py-4 bg-secondary text-on-secondary font-label-caps tracking-widest flex items-center gap-2 overflow-hidden hover:pr-10 transition-all duration-300" href="#experience">
+                            VIEW MY EXPERIENCE
+                            <span class="terminal-cursor hidden group-hover:inline">_</span>
+                        </a>
+                        <a class="px-8 py-4 border border-secondary text-secondary font-label-caps tracking-widest hover:bg-secondary/10 transition-all duration-300" href="#contact">
+                            GET IN TOUCH
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Right: Technical Visual -->
+                <div class="lg:col-span-5 hidden lg:block">
+                    <div class="relative bg-surface-container-high border border-outline-variant/50 rounded-xl overflow-hidden shadow-2xl transition-transform hover:-translate-y-2 duration-500">
+                        <!-- Terminal Top Bar -->
+                        <div class="h-10 bg-surface-container-highest flex items-center px-4 gap-2">
+                            <div class="terminal-header-dot bg-[#FF5F56]"></div>
+                            <div class="terminal-header-dot bg-[#FFBD2E]"></div>
+                            <div class="terminal-header-dot bg-[#27C93F]"></div>
+                            <span class="ml-4 font-label-code text-[12px] text-on-surface-variant opacity-60">jasir_rahman_bio.sh</span>
+                        </div>
+                        
+                        <!-- Terminal Content -->
+                        <div class="p-8 font-label-code text-label-code text-primary leading-relaxed">
+                            <div class="flex gap-4">
+                                <span class="text-secondary opacity-50">01</span>
+                                <span><span class="text-secondary">const</span> profile = {</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="text-secondary opacity-50">02</span>
+                                <span class="ml-4 text-on-surface">name: <span class="text-secondary">"Jasir Rahman N."</span>,</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="text-secondary opacity-50">03</span>
+                                <span class="ml-4 text-on-surface">role: <span class="text-secondary">"IT Support Executive"</span>,</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="text-secondary opacity-50">04</span>
+                                <span class="ml-4 text-on-surface">specialization: <span class="text-secondary">"Networking"</span>,</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="text-secondary opacity-50">05</span>
+                                <span class="ml-4 text-on-surface">location: <span class="text-secondary">"Global Delivery"</span></span>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="text-secondary opacity-50">06</span>
+                                <span>};</span>
+                            </div>
+                            <div class="flex gap-4 mt-4">
+                                <span class="text-secondary opacity-50">07</span>
+                                <span><span class="text-secondary">while</span> (system.isUp()) {</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="text-secondary opacity-50">08</span>
+                                <span class="ml-4 text-on-surface">deliver_precision();</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="text-secondary opacity-50">09</span>
+                                <span>}</span>
+                            </div>
+                        </div>
+                        <!-- Decoy Blur Image for Background Texture -->
+                        <div class="absolute -bottom-10 -right-10 w-48 h-48 bg-secondary/10 blur-[60px] rounded-full pointer-events-none"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skill Chips Section (Technical Motif) -->
+        <section class="py-section-padding bg-surface-container-lowest">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                    <div>
+                        <span class="font-label-caps text-label-caps text-secondary mb-2 block">TECHNICAL STACK</span>
+                        <h2 class="font-headline-md text-headline-md text-on-surface">Core Competencies</h2>
+                    </div>
+                    <div class="h-[1px] flex-grow mx-8 bg-outline-variant/30 hidden md:block mb-4"></div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                    <div class="border border-secondary/30 p-4 hover:bg-secondary/10 transition-all duration-300 group cursor-default">
+                        <span class="font-label-code text-label-code text-on-surface group-hover:text-secondary">Network Config</span>
+                    </div>
+                    <div class="border border-secondary/30 p-4 hover:bg-secondary/10 transition-all duration-300 group cursor-default">
+                        <span class="font-label-code text-label-code text-on-surface group-hover:text-secondary">IT Security</span>
+                    </div>
+                    <div class="border border-secondary/30 p-4 hover:bg-secondary/10 transition-all duration-300 group cursor-default">
+                        <span class="font-label-code text-label-code text-on-surface group-hover:text-secondary">Active Directory</span>
+                    </div>
+                    <div class="border border-secondary/30 p-4 hover:bg-secondary/10 transition-all duration-300 group cursor-default">
+                        <span class="font-label-code text-label-code text-on-surface group-hover:text-secondary">Cloud Support</span>
+                    </div>
+                    <div class="border border-secondary/30 p-4 hover:bg-secondary/10 transition-all duration-300 group cursor-default">
+                        <span class="font-label-code text-label-code text-on-surface group-hover:text-secondary">Hardware Diag</span>
+                    </div>
+                    <div class="border border-secondary/30 p-4 hover:bg-secondary/10 transition-all duration-300 group cursor-default">
+                        <span class="font-label-code text-label-code text-on-surface group-hover:text-secondary">SLA Compliance</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Preview Section -->
+        <section class="py-section-padding">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
+                <div class="grid lg:grid-cols-2 gap-16 items-start">
+                    <div class="space-y-6">
+                        <h2 class="font-headline-md text-headline-md text-on-surface">Professional Trajectory</h2>
+                        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                            Consistently driving operational excellence through meticulous management of server environments and workstation optimization. My approach combines technical rigor with executive communication.
+                        </p>
+                        
+                        <div class="relative pl-8 border-l-2 border-outline-variant/30 space-y-12 py-4">
+                            <!-- Timeline Node -->
+                            <div class="relative">
+                                <div class="absolute -left-[35px] top-1 w-4 h-4 bg-secondary rounded-full ring-4 ring-background"></div>
+                                <span class="font-label-code text-label-code text-secondary block mb-1">2021 — PRESENT</span>
+                                <h3 class="font-headline-sm text-headline-sm text-on-surface">Senior IT Support Executive</h3>
+                                <p class="font-body-md text-body-md text-on-surface-variant mt-2">Leading global infrastructure support teams and managing enterprise-grade networking solutions.</p>
+                            </div>
+                            
+                            <!-- Timeline Node -->
+                            <div class="relative">
+                                <div class="absolute -left-[35px] top-1 w-4 h-4 bg-outline-variant rounded-full ring-4 ring-background"></div>
+                                <span class="font-label-code text-label-code text-on-surface-variant block mb-1">2018 — 2021</span>
+                                <h3 class="font-headline-sm text-headline-sm text-on-surface">IT Networking Specialist</h3>
+                                <p class="font-body-md text-body-md text-on-surface-variant mt-2">Implemented core routing protocols and optimized local area networks for increased bandwidth efficiency.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 h-full">
+                        <!-- Bento Cards for certifications or stats -->
+                        <div class="bg-surface-container p-8 rounded-lg border border-outline-variant/30 hover:border-secondary/50 transition-colors">
+                            <span class="material-symbols-outlined text-secondary text-4xl mb-4">verified</span>
+                            <div class="font-label-caps text-label-caps text-on-surface-variant mb-2">CERTIFICATION</div>
+                            <h4 class="font-headline-sm text-headline-sm text-on-surface">CCNA Certified</h4>
+                        </div>
+                        
+                        <div class="bg-surface-container p-8 rounded-lg border border-outline-variant/30 hover:border-secondary/50 transition-colors">
+                            <span class="material-symbols-outlined text-secondary text-4xl mb-4">speed</span>
+                            <div class="font-label-caps text-label-caps text-on-surface-variant mb-2">METRIC</div>
+                            <h4 class="font-headline-sm text-headline-sm text-on-surface">99.9% Uptime</h4>
+                        </div>
+                        
+                        <div class="bg-surface-container p-8 rounded-lg border border-outline-variant/30 hover:border-secondary/50 transition-colors md:col-span-2">
+                            <span class="material-symbols-outlined text-secondary text-4xl mb-4">terminal</span>
+                            <div class="font-label-caps text-label-caps text-on-surface-variant mb-2">SYSTEM ARCHITECTURE</div>
+                            <h4 class="font-headline-sm text-headline-sm text-on-surface">End-to-End Enterprise Deployment Mastery</h4>
+                            <p class="font-body-md text-body-md text-on-surface-variant mt-4">Architecting solutions that scale with organization growth while maintaining rigorous security protocols.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-section-padding bg-surface-container-lowest border-t border-outline-variant/20 transition-all duration-300">
+        <div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-gutter max-w-container-max mx-auto">
+            <div class="font-label-code text-label-code text-on-surface-variant mb-6 md:mb-0">
+                © 2024 Jasir Rahman N. Designed for precision.
+            </div>
+            <div class="flex gap-12">
+                <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-300" href="mailto:contact@jasirrahman.com">Email</a>
+                <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- MOBILE MENU TOGGLE LOGIC ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            // Toggle visibility classes
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            
+            // Toggle Material Symbol icon text between 'menu' and 'close'
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenuIcon.textContent = 'menu';
+            } else {
+                mobileMenuIcon.textContent = 'close';
+            }
+        });
+
+        // Simple intersection observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+
+        // Terminal text typing simulation (optional flair)
+        const terminalContent = document.querySelector('.terminal-cursor');
+        if (terminalContent) {
+            setInterval(() => {
+                terminalContent.style.visibility = terminalContent.style.visibility === 'hidden' ? 'visible' : 'hidden';
+            }, 500);
+        }
+    </script>
+</body>
+</html>
